@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Historique des commandes</title>
+</head>
+<body>
+
+<h2>Historique des commandes du client</h2>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+    <tr>
+        <th>ID Commande</th>
+        <th>Status</th>
+        <th>Lignes (produit / quantité)</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="c : ${commandes}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.status}"></td>
+        <td>
+            <ul>
+                <li th:each="l : ${c.lignes}"
+                    th:text="${l.produit.nom} + ' / ' + ${l.quantiteCommandee}">
+                </li>
+            </ul>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
